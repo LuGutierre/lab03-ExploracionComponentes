@@ -17,6 +17,7 @@ import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Favorite
 import androidx.compose.material3.*
+import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -181,9 +182,14 @@ fun BottomNavigationBar() {
 
 @Composable
 fun DemoProgressAndSlider() {
-    var sliderValue by remember { mutableStateOf(0.5f) }
+    var sliderValue by remember { mutableFloatStateOf(0.5f) }
     Text("ProgressBar & Slider", fontWeight = FontWeight.Bold, fontSize = 18.sp)
-    LinearProgressIndicator(progress = sliderValue)
+    LinearProgressIndicator(
+    progress = { sliderValue },
+        color = ProgressIndicatorDefaults.linearColor,
+    trackColor = ProgressIndicatorDefaults.linearTrackColor,
+    strokeCap = ProgressIndicatorDefaults.LinearStrokeCap,
+    )
     Spacer(Modifier.height(8.dp))
     Slider(value = sliderValue, onValueChange = { sliderValue = it })
 }
